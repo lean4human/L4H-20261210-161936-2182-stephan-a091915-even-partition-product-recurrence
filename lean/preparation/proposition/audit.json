@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The partition consisting of two establishes the first index of the definition. Seven is the first index in the recurrence.",
+      "clause": "maximum-even-product",
+      "conclusion": "IsGreatest requires the value a to belong to the eligible set and bounds every member above by a. Together these express an attained maximum.",
+      "definitions": "The OEIS sequence name specifies the maximum among even partition products. The example for five lists the products and identifies six as the greatest even value.",
+      "dependencies": "Mathlib supplies Nat.Partition, multiset multiplication, Even and IsGreatest. They directly specify the feasible set and its maximum.",
+      "hypotheses": "The total must be at least two for the definition in the manuscript. An eligible natural q must be the product of an actual partition and that product must be even.",
+      "nonvacuity": "For every total at least two, a part two and the required number of ones give an even product. Positive parts of a fixed sum allow only finitely many partitions.",
+      "quantifiers": "The manuscript defines the maximum for all integer indices from two onward. The recurrence uses it at every n above six and at its shift by three.",
+      "scope_and_credit": "Jon Perry entered sequence A091915. Its name at saved line 131 supplies the definition used in Ralf Stephan’s recurrence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The example at five lists partitions with repeated parts and products of both parities. The index-one list value of zero is outside the recurrence.",
+      "clause": "integer-partition-and-parity",
+      "conclusion": "The equality p.parts.prod = q links membership to the attained product, so the two maxima range only over realized even products for their respective sums.",
+      "definitions": "Nat.Partition uses a multiset of positive natural parts summing to the required index. Parts may repeat and the product uses the entire multiset.",
+      "dependencies": "Mathlib provides the positive-part and sum conditions in Nat.Partition and the operations for parity and the multiset product.",
+      "hypotheses": "Even applies to p.parts.prod. A partition may contain odd parts as long as the product of all its parts is even.",
+      "nonvacuity": "In the OEIS example the partition of five into three and two gives the eligible product six. A part two and ones work for every sum at least two.",
+      "quantifiers": "A candidate q is admitted when there exists a partition of the given sum with q as its full product and with that product even.",
+      "scope_and_credit": "The hypothesis and definition agree with Jon Perry’s sequence name and the example. The unconstrained and odd-product sequences appear as cross-references.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first input is seven and the first pair of indices is seven and ten. The manuscript’s strict inequality excludes six.",
+      "clause": "recurrence-for-all-n-gt-six",
+      "conclusion": "The witness a is greatest at n and 3 * a is greatest at n plus three. Uniqueness of a greatest value gives the stated recurrence in the positive direction.",
+      "definitions": "The same even-product predicate defines the sets at n and n plus three. Each IsGreatest asserts attainment and a bound over the relevant set.",
+      "dependencies": "The frozen target uses Mathlib. The pinned Trureturing theorem has the same two IsGreatest conditions and the same sole inequality after abstracting its inputs.",
+      "hypotheses": "The only bound on the original index is strict, 6 < n. It places both indices within the manuscript definition domain starting at two.",
+      "nonvacuity": "Seven satisfies the premise. The partitions of seven and ten with a part two and otherwise ones yield eligible products, and both maxima must be attained.",
+      "quantifiers": "The signed OEIS formula is universal over integer indices greater than six. Those indices correspond exactly to natural n satisfying 6 < n.",
+      "scope_and_credit": "Ralf Stephan proposed the formula on 2 December 2004 at the signed OEIS FORMULA line. The pinned Trureturing theorem proves the entire later formal statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b6e5b5a50ab38b48ad28132b4580ed1b54a477d28f22b132c014216375fbcda",
+  "repository": "lean4human/L4H-20261210-161936-2182-stephan-a091915-even-partition-product-recurrence",
+  "reviewer_operation": "site-review-mlZKKSmd873uGqb8rR2cmQTzDekxHxJe-zyTz4sftyU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The saved A091915 entry identifies the maximum even partition product in the name and illustrates the full product and parity condition in the example at five. The signed FORMULA line gives its one conjecture, universally for indices above six. The frozen prose preserves both indices, the strict threshold and the multiplier. The Lean target uses IsGreatest for attainment and optimality at both indices. The offset and index-one list convention lie outside the quantified range. The two cross-references address related sequences. The later fixed Trureturing theorem proves the same positive proposition.",
+  "source_digest": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc",
+  "target_id": "proposition"
+}
