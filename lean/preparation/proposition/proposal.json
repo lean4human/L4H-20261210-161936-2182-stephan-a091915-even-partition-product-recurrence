@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n \\ge 2$, let $a(n)$ be the largest even product of the parts among all integer partitions of $n$.",
+      "id": "maximum-even-product",
+      "lean_fragment": "IsGreatest\n          {q : ℕ | ∃ p : Nat.Partition n, Even p.parts.prod ∧ p.parts.prod = q} a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer partition of $n$ is an unordered collection of positive integer parts that sum to $n$. Parts may repeat. The parity condition applies to the product of all the parts.",
+      "id": "integer-partition-and-parity",
+      "lean_fragment": "∃ p : Nat.Partition n, Even p.parts.prod ∧ p.parts.prod = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n \\ge 2$, let $a(n)$ be the largest even product of the parts among all integer partitions of $n$. Prove that for every integer $n>6$,\n\n$$a(n+3)=3a(n).$$",
+      "id": "recurrence-for-all-n-gt-six",
+      "lean_fragment": "  ∀ n : ℕ, 6 < n →\n    ∃ a : ℕ,\n      IsGreatest\n          {q : ℕ | ∃ p : Nat.Partition n, Even p.parts.prod ∧ p.parts.prod = q} a ∧\n        IsGreatest\n          {q : ℕ | ∃ p : Nat.Partition (n + 3), Even p.parts.prod ∧ p.parts.prod = q}\n          (3 * a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62dff17e177a63e00b7908bbd09c48a594269989",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for attained maxima at both sums for every index above six, with the second maximum equal to three times the first.",
+      "credit": "Jon Perry contributed A091915 in February 2004. Ralf Stephan proposed its recurrence in December 2004. The pinned Trureturing declaration proves the full recurrence.",
+      "motivation": "The sequence measures the largest attainable even product of the parts of an integer partition. Its recurrence describes how this extremal value changes when the sum increases by three.",
+      "statement": "For each integer $n \\ge 2$, let $a(n)$ be the largest even product of the parts among all integer partitions of $n$. Prove that for every integer $n>6$,\n\n$$a(n+3)=3a(n).$$",
+      "title": "Stephan’s recurrence conjecture for maximum even partition products (OEIS A091915)"
+    },
+    "zh": {
+      "contribution": "对每个大于六的整数，Lean 目标要求两个分拆总和对应的最大偶数乘积均可达到，并规定后者为前者的三倍。",
+      "credit": "Jon Perry 于 2004 年 2 月提交 OEIS 数列条目，Ralf Stephan 于同年 12 月提出递推猜想。Trureturing 的固定 Lean 声明后来证明了完整命题。",
+      "motivation": "该数列记录整数分拆的各部分乘积中最大的偶数。递推式描述待分拆整数增加三时这个极值的变化。",
+      "statement": "对每个整数 $n \\ge 2$，设 $a(n)$ 为 $n$ 的所有整数分拆的各部分乘积中最大的偶数。证明对每个整数 $n>6$，都有\n\n$$a(n+3)=3a(n).$$",
+      "title": "Stephan 关于整数分拆的最大偶数乘积递推关系的猜想（OEIS A091915）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161936-2182-stephan-a091915-even-partition-product-recurrence",
+  "review_scope": {
+    "boundary_cases": "Index one has an OEIS list value of zero and has no even product of a partition. The manuscript defines the maximum from two and begins the recurrence at seven.",
+    "correspondence": {
+      "conclusion": "The two IsGreatest assertions require attained maxima. The value at the shifted sum is three times the value at the original sum.",
+      "correspondence": "Both indices lie within the defined sequence range. Attainment and the upper bounds give unique greatest values, so the conjunction expresses the same recurrence.",
+      "definitions": "The OEIS name and worked example specify a maximum among even products of all the positive parts. Mathlib represents these parts with Nat.Partition.",
+      "hypotheses": "The source uses a strict lower bound of six on the integer index. Natural n under 6 < n represents precisely this range.",
+      "reviewer": "site-review-mlZKKSmd873uGqb8rR2cmQTzDekxHxJe-zyTz4sftyU",
+      "scope": "The fixed source advances one conjectural recurrence for A091915. The unconstrained and odd-product sequences are separate cross-references.",
+      "source_statement": "The signed FORMULA line in A091915 states that the maximum even partition product triples at a shift of three for each index above six."
+    },
+    "dependencies": "Mathlib supplies natural partitions, multiset products, parity and greatest elements. The solution imports a pinned Trureturing module separately.",
+    "domains": "The partition indices, parts, products and greatest values are natural numbers. Every integer index in the source recurrence is naturally represented.",
+    "nonvacuity": "For any sum of at least two, a part two and the remaining parts equal to one give an even product. Positivity and fixed sum ensure finiteness.",
+    "preparer": "site-publication-62dff17e177a63e00b7908bbd09c48a594269989",
+    "reviewer": "site-review-mlZKKSmd873uGqb8rR2cmQTzDekxHxJe-zyTz4sftyU",
+    "source_sha256": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc",
+    "target_digest": "7e9ea0c6f47269034a20852694fdbb4efcc3b2927c17a6fd9f7053bc971c7dd6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Stephan"
+    ],
+    "locator": "OEIS A091915, FORMULA (%F), Ralf Stephan’s entry dated 2 December 2004. The sequence name gives the maximum-product definition.",
+    "path": "README.md",
+    "prior_credit": "Jon Perry contributed OEIS entry A091915 on 12 February 2004. Ralf Stephan proposed the recurrence on 2 December 2004. Trureturing’s fixed Lean theorem proves the recurrence on the full stated range.",
+    "revision": "62dff17e177a63e00b7908bbd09c48a594269989",
+    "sha256": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc"
+  },
+  "source_digest": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc",
+  "sources": {
+    "README.md": {
+      "sha256": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 < n →\n    ∃ a : ℕ,\n      IsGreatest\n          {q : ℕ | ∃ p : Nat.Partition n, Even p.parts.prod ∧ p.parts.prod = q} a ∧\n        IsGreatest\n          {q : ℕ | ∃ p : Nat.Partition (n + 3), Even p.parts.prod ∧ p.parts.prod = q}\n          (3 * a)\n",
+    "state": "preparing",
+    "target_digest": "7e9ea0c6f47269034a20852694fdbb4efcc3b2927c17a6fd9f7053bc971c7dd6"
+  },
+  "target_id": "proposition"
+}
