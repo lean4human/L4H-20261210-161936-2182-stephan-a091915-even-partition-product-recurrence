@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161936-2182-stephan-a091915-even-partition-product-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n \\ge 2$, let $a(n)$ be the largest even product of the parts among all integer partitions of $n$. Prove that for every integer $n>6$,\n\n$$a(n+3)=3a(n).$$",
+          "title": "Stephan’s recurrence conjecture for maximum even partition products (OEIS A091915)",
+          "value": "The recurrence determines how the largest attainable even product of partition parts changes when the partitioned integer increases by three."
+        },
+        "zh": {
+          "statement": "对每个整数 $n \\ge 2$，设 $a(n)$ 为 $n$ 的所有整数分拆的各部分乘积中最大的偶数。证明对每个整数 $n>6$，都有\n\n$$a(n+3)=3a(n).$$",
+          "title": "Stephan 关于整数分拆的最大偶数乘积递推关系的猜想（OEIS A091915）",
+          "value": "该递推关系刻画了待分拆整数增加三时，分拆各部分的最大偶数乘积如何变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Stephan"
+        ],
+        "locator": "OEIS A091915, FORMULA (%F), Ralf Stephan’s entry dated 2 December 2004. The sequence name gives the maximum-product definition.",
+        "path": "README.md",
+        "prior_credit": "Jon Perry contributed OEIS entry A091915 on 12 February 2004. Ralf Stephan proposed the recurrence on 2 December 2004. Trureturing’s fixed Lean theorem proves the recurrence on the full stated range.",
+        "revision": "62dff17e177a63e00b7908bbd09c48a594269989",
+        "sha256": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc"
+      },
+      "state": "preparing",
+      "target_digest": "7e9ea0c6f47269034a20852694fdbb4efcc3b2927c17a6fd9f7053bc971c7dd6"
+    }
+  }
 }
