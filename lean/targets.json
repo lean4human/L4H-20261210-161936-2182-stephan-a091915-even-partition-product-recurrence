@@ -24,6 +24,30 @@
           "value": "该递推关系刻画了待分拆整数增加三时，分拆各部分的最大偶数乘积如何变化。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one has an OEIS list value of zero and has no even product of a partition. The manuscript defines the maximum from two and begins the recurrence at seven.",
+        "correspondence": {
+          "conclusion": "The two IsGreatest assertions require attained maxima. The value at the shifted sum is three times the value at the original sum.",
+          "correspondence": "Both indices lie within the defined sequence range. Attainment and the upper bounds give unique greatest values, so the conjunction expresses the same recurrence.",
+          "definitions": "The OEIS name and worked example specify a maximum among even products of all the positive parts. Mathlib represents these parts with Nat.Partition.",
+          "hypotheses": "The source uses a strict lower bound of six on the integer index. Natural n under 6 < n represents precisely this range.",
+          "reviewer": "site-review-mlZKKSmd873uGqb8rR2cmQTzDekxHxJe-zyTz4sftyU",
+          "scope": "The fixed source advances one conjectural recurrence for A091915. The unconstrained and odd-product sequences are separate cross-references.",
+          "source_statement": "The signed FORMULA line in A091915 states that the maximum even partition product triples at a shift of three for each index above six."
+        },
+        "dependencies": "Mathlib supplies natural partitions, multiset products, parity and greatest elements. The solution imports a pinned Trureturing module separately.",
+        "domains": "The partition indices, parts, products and greatest values are natural numbers. Every integer index in the source recurrence is naturally represented.",
+        "evidence": {
+          "audit_sha256": "c628a0bbe421b4ecd363e575571d3c78478cf33209ba773961da0dc2b31c956a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b6e5b5a50ab38b48ad28132b4580ed1b54a477d28f22b132c014216375fbcda"
+        },
+        "nonvacuity": "For any sum of at least two, a part two and the remaining parts equal to one give an even product. Positivity and fixed sum ensure finiteness.",
+        "preparer": "site-publication-62dff17e177a63e00b7908bbd09c48a594269989",
+        "reviewer": "site-review-mlZKKSmd873uGqb8rR2cmQTzDekxHxJe-zyTz4sftyU",
+        "source_sha256": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc",
+        "target_digest": "7e9ea0c6f47269034a20852694fdbb4efcc3b2927c17a6fd9f7053bc971c7dd6"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "62dff17e177a63e00b7908bbd09c48a594269989",
         "sha256": "b8020db77dec4c1a62c56a461d68969bb4ff351c024f334d9c49699c823a6bdc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e9ea0c6f47269034a20852694fdbb4efcc3b2927c17a6fd9f7053bc971c7dd6"
     }
   }
